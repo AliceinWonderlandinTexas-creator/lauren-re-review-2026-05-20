@@ -1,0 +1,1494 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lauren Review Real Estate Summary</title>
+  <meta name="description" content="First-pass acquisition screen for Lauren/Warren review, based on research_brief.md.">
+  <style>
+    :root {
+      --bg: #f5f7f8;
+      --paper: #ffffff;
+      --ink: #1b2328;
+      --muted: #5c6970;
+      --line: #dce3e7;
+      --line-strong: #c5d0d6;
+      --green: #1d6b52;
+      --green-soft: #e8f4ef;
+      --amber: #a76216;
+      --amber-soft: #fff2df;
+      --red: #a13f38;
+      --red-soft: #fdecea;
+      --blue: #315f86;
+      --blue-soft: #e8f1f8;
+      --violet: #67507a;
+      --violet-soft: #f0ebf5;
+      --shadow: 0 18px 45px rgba(27, 35, 40, 0.08);
+      --radius: 8px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .site-shell {
+      width: min(100% - 28px, var(--max));
+      margin: 0 auto;
+    }
+
+    .hero {
+      background:
+        linear-gradient(135deg, rgba(29, 107, 82, 0.94), rgba(49, 95, 134, 0.92)),
+        linear-gradient(90deg, #1d6b52, #315f86);
+      color: #fff;
+      padding: 34px 0 28px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 28px;
+      align-items: end;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      max-width: 880px;
+      margin: 0;
+      font-size: clamp(2.05rem, 5vw, 4.15rem);
+      font-weight: 850;
+    }
+
+    .hero-copy {
+      max-width: 820px;
+      margin: 16px 0 0;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: clamp(1rem, 2.2vw, 1.2rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 8px;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .button:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .caveat-strip {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      border-radius: 999px;
+      padding: 5px 10px;
+      border: 1px solid currentColor;
+      font-size: 0.78rem;
+      font-weight: 800;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .pill.light {
+      color: rgba(255, 255, 255, 0.88);
+      border-color: rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.10);
+    }
+
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 9px 0;
+      scrollbar-width: thin;
+    }
+
+    .nav a {
+      flex: 0 0 auto;
+      border-radius: 8px;
+      padding: 8px 10px;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .nav a:hover {
+      background: #edf2f4;
+      color: var(--ink);
+    }
+
+    main {
+      padding: 26px 0 56px;
+    }
+
+    section {
+      margin-top: 26px;
+    }
+
+    section:first-child {
+      margin-top: 0;
+    }
+
+    .section-head {
+      display: flex;
+      gap: 18px;
+      align-items: end;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.45rem, 3vw, 2.2rem);
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 1.08rem;
+    }
+
+    .section-note {
+      max-width: 680px;
+      margin: 7px 0 0;
+      color: var(--muted);
+    }
+
+    .source-warning {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 14px;
+      align-items: start;
+      border: 1px solid #f0cb96;
+      border-left: 6px solid var(--amber);
+      border-radius: var(--radius);
+      background: var(--amber-soft);
+      padding: 16px;
+    }
+
+    .source-warning strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .warning-mark {
+      display: inline-grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--amber);
+      font-weight: 900;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .kpi {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      padding: 16px;
+      box-shadow: 0 10px 30px rgba(27, 35, 40, 0.04);
+    }
+
+    .kpi .label {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 850;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .kpi .value {
+      margin: 0;
+      font-size: clamp(1.7rem, 4vw, 2.55rem);
+      font-weight: 880;
+      letter-spacing: 0;
+    }
+
+    .kpi .sub {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .recommend-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 14px;
+    }
+
+    .recommend-card {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .recommend-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 5px;
+      background: var(--green);
+    }
+
+    .recommend-card.alt::before {
+      background: var(--blue);
+    }
+
+    .recommend-card.conditional::before {
+      background: var(--amber);
+    }
+
+    .rank {
+      display: inline-grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--green-soft);
+      color: var(--green);
+      font-weight: 900;
+      margin-bottom: 13px;
+    }
+
+    .recommend-card.conditional .rank {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .recommend-card.alt .rank {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .recommend-card p {
+      margin: 9px 0 0;
+      color: var(--muted);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 13px;
+    }
+
+    .status,
+    .risk {
+      display: inline-flex;
+      align-items: center;
+      min-height: 25px;
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 0.74rem;
+      font-weight: 850;
+      line-height: 1.1;
+    }
+
+    .status.go,
+    .risk.good {
+      color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .status.maybe,
+    .risk.warn {
+      color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    .status.pass,
+    .risk.bad {
+      color: var(--red);
+      background: var(--red-soft);
+    }
+
+    .risk.info {
+      color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .risk.structure {
+      color: var(--violet);
+      background: var(--violet-soft);
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      box-shadow: 0 12px 34px rgba(27, 35, 40, 0.05);
+    }
+
+    .panel-pad {
+      padding: 18px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--paper);
+      box-shadow: 0 12px 34px rgba(27, 35, 40, 0.05);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+    }
+
+    th,
+    td {
+      padding: 12px 13px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #eef3f5;
+      color: #34434b;
+      font-size: 0.76rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    td strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .cell-muted {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .framework-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .driver-list,
+    .plain-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .driver-list li {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .driver-list span:first-child {
+      font-weight: 900;
+      color: var(--green);
+    }
+
+    .track {
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #edf2f4;
+    }
+
+    .track i {
+      display: block;
+      height: 100%;
+      width: var(--w);
+      background: linear-gradient(90deg, var(--green), var(--blue));
+    }
+
+    .plain-list li {
+      border-left: 3px solid var(--line-strong);
+      padding-left: 10px;
+      color: var(--muted);
+    }
+
+    .deal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .deal-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      box-shadow: 0 12px 34px rgba(27, 35, 40, 0.05);
+      overflow: hidden;
+    }
+
+    .deal-card-header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: start;
+      padding: 16px 16px 13px;
+      border-bottom: 1px solid var(--line);
+      background: #fbfcfc;
+    }
+
+    .deal-card-header h3 {
+      margin-bottom: 6px;
+    }
+
+    .address {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .score-chip {
+      min-width: 86px;
+      border-radius: 8px;
+      padding: 8px;
+      text-align: center;
+      font-size: 0.76rem;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    .score-chip strong {
+      display: block;
+      font-size: 0.95rem;
+    }
+
+    .score-chip.strong {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .score-chip.conditional {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .score-chip.weak {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .deal-body {
+      padding: 16px;
+    }
+
+    .fact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .fact {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 9px;
+      min-height: 64px;
+      background: #fff;
+    }
+
+    .fact span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 850;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .fact strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.96rem;
+      line-height: 1.2;
+    }
+
+    .deal-body p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .mini-title {
+      margin: 15px 0 6px;
+      color: #34434b;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .source-line {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.83rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .callout {
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--blue);
+      border-radius: var(--radius);
+      background: var(--paper);
+      padding: 16px;
+    }
+
+    .callout h3 {
+      margin-bottom: 8px;
+    }
+
+    .callout p,
+    .callout li {
+      color: var(--muted);
+    }
+
+    .numbered {
+      counter-reset: item;
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .numbered li {
+      counter-increment: item;
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+
+    .numbered li::before {
+      content: counter(item);
+      display: inline-grid;
+      width: 28px;
+      height: 28px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--green-soft);
+      color: var(--green);
+      font-weight: 900;
+      font-size: 0.82rem;
+    }
+
+    .footer-note {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .recommend-grid,
+      .framework-grid,
+      .deal-grid,
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions {
+        justify-content: flex-start;
+      }
+
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 620px) {
+      .site-shell {
+        width: min(100% - 20px, var(--max));
+      }
+
+      .hero {
+        padding: 26px 0 22px;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .source-warning {
+        grid-template-columns: 1fr;
+      }
+
+      .kpi-grid,
+      .fact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .deal-card-header {
+        grid-template-columns: 1fr;
+      }
+
+      .score-chip {
+        width: fit-content;
+      }
+
+      .pill,
+      .status,
+      .risk {
+        white-space: normal;
+      }
+    }
+
+    @media print {
+      @page {
+        size: letter;
+        margin: 0.55in;
+      }
+
+      body {
+        background: #fff;
+        color: #111;
+        font-size: 10.5pt;
+      }
+
+      .hero {
+        background: #fff !important;
+        color: #111;
+        padding: 0 0 12px;
+        border-bottom: 2px solid #111;
+      }
+
+      .hero-copy,
+      .eyebrow,
+      .section-note,
+      .address,
+      .cell-muted,
+      .deal-body p,
+      .callout p,
+      .callout li,
+      .footer-note {
+        color: #333 !important;
+      }
+
+      .nav-wrap,
+      .hero-actions {
+        display: none;
+      }
+
+      main {
+        padding: 16px 0 0;
+      }
+
+      section {
+        margin-top: 18px;
+      }
+
+      .panel,
+      .kpi,
+      .recommend-card,
+      .deal-card,
+      .table-wrap,
+      .callout {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+
+      .deal-grid,
+      .recommend-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .button,
+      .pill.light {
+        border-color: #bbb;
+        background: #fff;
+        color: #111;
+      }
+
+      table {
+        min-width: 0;
+        font-size: 9pt;
+      }
+
+      th,
+      td {
+        padding: 7px 8px;
+      }
+
+      .source-warning {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="site-shell hero-grid">
+      <div>
+        <p class="eyebrow">First-pass acquisition screen</p>
+        <h1>Lauren Review Real Estate Summary</h1>
+        <p class="hero-copy">A spouse-review-friendly ranking and diligence package for Warren/Lauren discussion, built from <strong>research_brief.md</strong> without adding new property facts.</p>
+        <div class="caveat-strip" aria-label="Important caveats">
+          <span class="pill light">Zillow blocked bot access</span>
+          <span class="pill light">Public MLS mirrors/snippets used</span>
+          <span class="pill light">Directional underwriting only</span>
+          <span class="pill light">Assumptions labeled</span>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <button class="button" type="button" onclick="window.print()">Print / Save PDF</button>
+        <a class="button" href="#ranking">View Ranking</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-wrap">
+    <nav class="site-shell nav" aria-label="Report sections">
+      <a href="#summary">Summary</a>
+      <a href="#ranking">Ranking</a>
+      <a href="#framework">Framework</a>
+      <a href="#deals">Deal Cards</a>
+      <a href="#scenarios">Scenarios</a>
+      <a href="#diligence">Diligence</a>
+      <a href="#pdf">PDF Plan</a>
+    </nav>
+  </div>
+
+  <main class="site-shell">
+    <section id="summary">
+      <div class="source-warning">
+        <span class="warning-mark">!</span>
+        <div>
+          <strong>Source caveat stays attached to the report.</strong>
+          Zillow links were user-provided, but Zillow blocked bot access. The facts below came from public MLS mirrors/search snippets including REMAX, KW, Compass, and other IDX mirrors. Treat values as a first-pass screen, not final underwriting.
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="snapshot-title">
+      <div class="section-head">
+        <div>
+          <h2 id="snapshot-title">Decision Snapshot</h2>
+          <p class="section-note">The brief prioritizes basis, structure, no/low HOA friction, dual-unit optionality, and lender exits over cosmetic appeal.</p>
+        </div>
+      </div>
+      <div class="kpi-grid">
+        <article class="kpi">
+          <p class="label">Reviewed</p>
+          <p class="value">10</p>
+          <p class="sub">Submitted properties included in the brief.</p>
+        </article>
+        <article class="kpi">
+          <p class="label">Best To Pursue</p>
+          <p class="value">3</p>
+          <p class="sub">Silver Cyn, Oldham, Gallagher.</p>
+        </article>
+        <article class="kpi">
+          <p class="label">Conditional</p>
+          <p class="value">3</p>
+          <p class="sub">Summit, Candleview, Bulverde Hills.</p>
+        </article>
+        <article class="kpi">
+          <p class="label">Pass / Low Priority</p>
+          <p class="value">4</p>
+          <p class="sub">Raintree, Clear Water, Santa Anna, Zenner-Ahrens.</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="top-title">
+      <div class="section-head">
+        <div>
+          <h2 id="top-title">Immediate Attention</h2>
+          <p class="section-note">These are the three actions the brief recommends taking first.</p>
+        </div>
+      </div>
+      <div class="recommend-grid">
+        <article class="recommend-card">
+          <span class="rank">1</span>
+          <h3>7018 Silver Cyn</h3>
+          <p>Request rent roll, utility details, unit condition, roof/HVAC/plumbing status, and lease history. The brief calls it the strongest clean rental candidate.</p>
+          <div class="badge-row">
+            <span class="status go">Go</span>
+            <span class="risk good">Duplex</span>
+            <span class="risk good">Rough DSCR 1.14</span>
+            <span class="risk structure">Two-door income</span>
+          </div>
+        </article>
+        <article class="recommend-card alt">
+          <span class="rank">2</span>
+          <h3>6927 Oldham Dr</h3>
+          <p>Inspect if still active, with extra focus on roof, HVAC, foundation, and rehab quality. The case is cheap basis plus operational efficiency.</p>
+          <div class="badge-row">
+            <span class="status go">Go if clean</span>
+            <span class="risk good">Low basis</span>
+            <span class="risk good">Rough DSCR 1.11</span>
+            <span class="risk warn">Inspect systems</span>
+          </div>
+        </article>
+        <article class="recommend-card conditional">
+          <span class="rank">3</span>
+          <h3>730 Gallagher Dr</h3>
+          <p>Deep-dive only after HOA/deed restrictions, STR legality, lake-view comps, and price are clarified. It is the only STR-style candidate the brief says is worth deeper diligence.</p>
+          <div class="badge-row">
+            <span class="status maybe">Conditional pursue</span>
+            <span class="risk structure">STR differentiated</span>
+            <span class="risk warn">Price conflict</span>
+            <span class="risk warn">STR proof required</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="ranking" aria-labelledby="ranking-title">
+      <div class="section-head">
+        <div>
+          <h2 id="ranking-title">Ranked Recommendation</h2>
+          <p class="section-note">Rank and category are taken from the brief. Underwriting figures are rough, directional outputs under the stated assumptions.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Property</th>
+              <th>Decision</th>
+              <th>Why It Fits / Fails</th>
+              <th>Directional Numbers</th>
+              <th>Main Caveat</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td><strong>7018 Silver Cyn</strong><span class="cell-muted">San Antonio 78244</span></td>
+              <td><span class="status go">Best to pursue</span></td>
+              <td>Existing two-door income, simple workforce rental, not STR-dependent.</td>
+              <td>$240k; assumed $2,600/mo rent; rough DSCR 1.14.</td>
+              <td>Verify rents, leases, unit condition, roof/HVAC/plumbing, separate utilities.</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td><strong>6927 Oldham Dr</strong><span class="cell-muted">San Antonio 78239</span></td>
+              <td><span class="status go">Best to pursue</span></td>
+              <td>Low-basis workforce LTR; operationally clean if systems are clean.</td>
+              <td>$150k; assumed $1,600/mo rent; rough DSCR 1.11.</td>
+              <td>Inspect hard for rehab quality, roof, HVAC, and foundation.</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td><strong>730 Gallagher Dr</strong><span class="cell-muted">Canyon Lake 78133</span></td>
+              <td><span class="status maybe">Conditional pursue</span></td>
+              <td>Only submitted property with clear STR differentiation: log home, view, acre/privacy.</td>
+              <td>At $475k: $95k gross high case rough DSCR 1.26; $75k mid case rough DSCR 0.87.</td>
+              <td>Price conflict, STR legality, HOA/deed restrictions, comp validation.</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td><strong>2150 W Summit Ave</strong><span class="cell-muted">San Antonio 78201</span></td>
+              <td><span class="status maybe">Conditional / maybe</span></td>
+              <td>Two homes on one lot aligns with dual-income optionality.</td>
+              <td>$380k; assumed $3,600/mo combined rent; rough DSCR 0.93.</td>
+              <td>Needs legal rentable status and rent closer to $4k+ or better price/terms.</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td><strong>6250 Candleview Ct</strong><span class="cell-muted">San Antonio 78244</span></td>
+              <td><span class="status maybe">Conditional / maybe</span></td>
+              <td>Could fit as a deep-discount value-add or flip.</td>
+              <td>$150k; post-repair rent assumption $1,650/mo; rough DSCR 1.16 before repair budget.</td>
+              <td>Foundation issue, nonfunctional solar, as-is condition; repair budget unknown.</td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td><strong>30520 Bulverde Hills</strong><span class="cell-muted">Bulverde 78163</span></td>
+              <td><span class="status maybe">Conditional / maybe</span></td>
+              <td>Compound/dual-residence optionality could matter if legally rentable.</td>
+              <td>$499,999; assumed $3,800/mo combined LTR/MTR; rough DSCR 0.63.</td>
+              <td>Weak DSCR at normal debt; sqft conflict; legal second-unit income unverified.</td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td><strong>7318 Raintree Frst</strong><span class="cell-muted">San Antonio 78233</span></td>
+              <td><span class="status pass">Pass / low priority</span></td>
+              <td>Near bases helps, but the brief calls it generic at this basis.</td>
+              <td>$275k; assumed $2,600/mo rent; rough DSCR 0.92.</td>
+              <td>Needs lower price or stronger rent proof.</td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td><strong>105 Clear Water</strong><span class="cell-muted">Boerne 78006</span></td>
+              <td><span class="status pass">Pass / low priority</span></td>
+              <td>Owner-occupant style house; HOA/pool/suburban profile down-ranks investment case.</td>
+              <td>$585k; assumed $3,600/mo LTR; rough DSCR 0.41.</td>
+              <td>STR friction and weak investment economics.</td>
+            </tr>
+            <tr>
+              <td>9</td>
+              <td><strong>14210 Santa Anna Way</strong><span class="cell-muted">San Antonio 78253</span></td>
+              <td><span class="status pass">Pass / low priority</span></td>
+              <td>High-basis master-planned suburban house with weak normal investor debt economics.</td>
+              <td>$569k-$574,900; assumed $3,600/mo rent; rough DSCR 0.43.</td>
+              <td>Only interesting if 2.75% VA assumption is real and usable.</td>
+            </tr>
+            <tr>
+              <td>10</td>
+              <td><strong>5013 Zenner-Ahrens Rd</strong><span class="cell-muted">Kerrville/Fredericksburg-edge</span></td>
+              <td><span class="status pass">Pass / low priority</span></td>
+              <td>Acreage/views are interesting, but geography, permit, and STR revenue proof are unclear.</td>
+              <td>$565k; STR $85k gross still likely rough DSCR 0.80.</td>
+              <td>Source geography conflict; needs $95k+ STR proof or better basis.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="framework" aria-labelledby="framework-title">
+      <div class="section-head">
+        <div>
+          <h2 id="framework-title">Framework Fit</h2>
+          <p class="section-note">The report uses the Texas Hill Country / Greater San Antonio Investment Playbook described in the brief.</p>
+        </div>
+      </div>
+      <div class="framework-grid">
+        <div class="panel panel-pad">
+          <h3>Decision Drivers</h3>
+          <ul class="driver-list" aria-label="Framework driver weights">
+            <li><span>30%</span><div><strong>Regulatory durability</strong><div class="track"><i style="--w: 30%;"></i></div></div></li>
+            <li><span>25%</span><div><strong>Operational efficiency</strong><div class="track"><i style="--w: 25%;"></i></div></div></li>
+            <li><span>20%</span><div><strong>Year-1 CoC / DSCR</strong><div class="track"><i style="--w: 20%;"></i></div></div></li>
+            <li><span>15%</span><div><strong>Uniqueness / defensibility</strong><div class="track"><i style="--w: 15%;"></i></div></div></li>
+            <li><span>10%</span><div><strong>Appreciation path</strong><div class="track"><i style="--w: 10%;"></i></div></div></li>
+          </ul>
+        </div>
+        <div class="panel panel-pad">
+          <h3>How The Brief Sorts Deals</h3>
+          <ul class="plain-list">
+            <li><strong>Favor:</strong> no/low HOA, value-add control, dual-unit or rental optionality, land or second-unit monetization, lender exits.</li>
+            <li><strong>Avoid:</strong> manufactured/mobile, weak DSCR, HOA-restricted STRs, generic suburban high-basis rentals.</li>
+            <li><strong>Preference:</strong> basis and structure over prettiness.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="deals" aria-labelledby="deals-title">
+      <div class="section-head">
+        <div>
+          <h2 id="deals-title">Deal Cards</h2>
+          <p class="section-note">Facts, risk badges, and recommendations below are condensed from the research brief. Conflicts and assumptions are called out instead of resolved.</p>
+        </div>
+      </div>
+      <div class="deal-grid">
+        <article class="deal-card">
+          <div class="deal-card-header">
+            <div>
+              <h3>7018 Silver Cyn / Silver Canyon</h3>
+              <div class="address">San Antonio, TX 78244</div>
+              <div class="badge-row">
+                <span class="status go">Go / strongest clean candidate</span>
+                <span class="risk good">Two-door income</span>
+                <span class="risk good">Not STR-dependent</span>
+              </div>
+            </div>
+            <div class="score-chip strong"><strong>Strong</strong>framework fit</div>
+          </div>
+          <div class="deal-body">
+            <div class="fact-grid">
+              <div class="fact"><span>Price</span><strong>$240,000</strong></div>
+              <div class="fact"><span>Type / Size</span><strong>Duplex; 1,932 sf</strong></div>
+              <div class="fact"><span>Built</span><strong>1984</strong></div>
+            </div>
+            <p><strong>Source facts:</strong> Woodlake duplex; each side appears 2 bed / 1 bath; unit 1 seller occupied and unit 2 recently vacant; fully rented before current owner; fresh paint/flooring and 2025 updates in one unit.</p>
+            <p class="mini-title">Underwriting</p>
+            <p>Assumed $2,600/mo combined rent at 75% LTV and 7.5%; rough DSCR 1.14 and cash flow about $2.1k/yr before major capex.</p>
+            <p class="mini-title">Diligence</p>
+            <div class="badge-row">
+              <span class="risk warn">Verify rents</span>
+              <span class="risk warn">Verify leases</span>
+              <span class="risk warn">Unit condition</span>
+              <span class="risk warn">Roof/HVAC/plumbing</span>
+              <span class="risk warn">Separate utilities</span>
+            </div>
+            <p class="source-line">Sources in brief: REMAX, SanAntonioTexasNewHomesForSale, other IDX snippets.</p>
+          </div>
+        </article>
+
+        <article class="deal-card">
+          <div class="deal-card-header">
+            <div>
+              <h3>6927 Oldham Dr</h3>
+              <div class="address">San Antonio, TX 78239</div>
+              <div class="badge-row">
+                <span class="status go">Go if inspection confirms</span>
+                <span class="risk good">Low basis</span>
+                <span class="risk good">Workforce LTR</span>
+              </div>
+            </div>
+            <div class="score-chip strong"><strong>Strong</strong>framework fit</div>
+          </div>
+          <div class="deal-body">
+            <div class="fact-grid">
+              <div class="fact"><span>Price</span><strong>$150,000</strong></div>
+              <div class="fact"><span>Beds / Baths</span><strong>3 / 2</strong></div>
+              <div class="fact"><span>Size / Built</span><strong>1,196 sf; 1979</strong></div>
+            </div>
+            <p><strong>Source facts:</strong> Lot 0.085 ac; updated kitchen/baths, quartz, stainless, new flooring/paint.</p>
+            <p class="mini-title">Underwriting</p>
+            <p>Assumed $1,600/mo rent at 75% LTV and 7.5%; rough DSCR 1.11 and cash flow about $1k/yr before capex surprises.</p>
+            <p class="mini-title">Diligence</p>
+            <div class="badge-row">
+              <span class="risk warn">Roof</span>
+              <span class="risk warn">HVAC</span>
+              <span class="risk warn">Foundation</span>
+              <span class="risk warn">Rehab quality</span>
+            </div>
+            <p class="source-line">Sources in brief: KW Hill Country, REMAX, Orchard snippets.</p>
+          </div>
+        </article>
+
+        <article class="deal-card">
+          <div class="deal-card-header">
+            <div>
+              <h3>730 Gallagher Dr</h3>
+              <div class="address">Canyon Lake, TX 78133</div>
+              <div class="badge-row">
+                <span class="status maybe">Conditional pursue</span>
+                <span class="risk structure">Log home / views / acre</span>
+                <span class="risk warn">Price conflict</span>
+              </div>
+            </div>
+            <div class="score-chip conditional"><strong>Conditional</strong>framework fit</div>
+          </div>
+          <div class="deal-body">
+            <div class="fact-grid">
+              <div class="fact"><span>Price</span><strong>$475k-$515k conflict</strong></div>
+              <div class="fact"><span>Beds / Baths</span><strong>3; baths 3-4 conflict</strong></div>
+              <div class="fact"><span>Size / Lot</span><strong>2,760 sf; 1 ac</strong></div>
+            </div>
+            <p><strong>Source facts:</strong> Built 1985; custom log home; privacy; scenic Canyon Lake/Hill Country views; income-producing potential; no HOA shown in Compass snippet.</p>
+            <p class="mini-title">Underwriting</p>
+            <p>At $475k, low $55k gross is bad; mid $75k gross is near breakeven with rough DSCR 0.87; high $95k gross works with rough DSCR 1.26 and cash flow about $7.6k/yr.</p>
+            <p class="mini-title">Diligence</p>
+            <div class="badge-row">
+              <span class="risk warn">HOA/deed restrictions</span>
+              <span class="risk warn">STR legality</span>
+              <span class="risk warn">Lake-view comps</span>
+              <span class="risk warn">Septic/HVAC/foundation/roof</span>
+              <span class="risk warn">Price clarification</span>
+            </div>
+            <p class="source-line">Sources in brief: Compass, REMAX, KW snippets.</p>
+          </div>
+        </article>
+
+        <article class="deal-card">
+          <div class="deal-card-header">
+            <div>
+              <h3>2150 W Summit Ave</h3>
+              <div class="address">San Antonio, TX 78201</div>
+              <div class="badge-row">
+                <span class="status maybe">Conditional pursue</span>
+                <span class="risk structure">Two homes on one lot</span>
+                <span class="risk warn">Rent/legal proof needed</span>
+              </div>
+            </div>
+            <div class="score-chip conditional"><strong>Conditional</strong>framework fit</div>
+          </div>
+          <div class="deal-body">
+            <div class="fact-grid">
+              <div class="fact"><span>Price</span><strong>$380,000; one source $400k</strong></div>
+              <div class="fact"><span>Beds / Baths</span><strong>4 / 3 or 4 / 4 conflict</strong></div>
+              <div class="fact"><span>Size / Lot</span><strong>2,556 sf; 0.3064 ac</strong></div>
+            </div>
+            <p><strong>Source facts:</strong> Year 1928; Monticello Park; two homes on one lot/in-law suite; updated electrical, PVC plumbing, gas/water lines, solar panels, sprinkler system; appliances included.</p>
+            <p class="mini-title">Underwriting</p>
+            <p>Assumed $3,600/mo combined rent; rough DSCR 0.93 and cash flow about -$1.8k/yr. At $4,000+/mo or lower basis it may work.</p>
+            <p class="mini-title">Diligence</p>
+            <div class="badge-row">
+              <span class="risk warn">Legally rentable units</span>
+              <span class="risk warn">Separate metering</span>
+              <span class="risk warn">Rent comps</span>
+              <span class="risk warn">Solar economics/liens</span>
+              <span class="risk warn">Older systems</span>
+            </div>
+            <p class="source-line">Sources in brief: HomeCity, Kimberly Howell IDX, KW New Braunfels snippets.</p>
+          </div>
+        </article>
+
+        <article class="deal-card">
+          <div class="deal-card-header">
+            <div>
+              <h3>6250 Candleview Ct</h3>
+              <div class="address">San Antonio, TX 78244</div>
+              <div class="badge-row">
+                <span class="status maybe">Conditional value-add</span>
+                <span class="risk warn">Foundation issue</span>
+                <span class="risk warn">Nonfunctional solar</span>
+              </div>
+            </div>
+            <div class="score-chip conditional"><strong>Conditional</strong>framework fit</div>
+          </div>
+          <div class="deal-body">
+            <div class="fact-grid">
+              <div class="fact"><span>Price</span><strong>$150,000</strong></div>
+              <div class="fact"><span>Beds / Baths</span><strong>3 / 2.5</strong></div>
+              <div class="fact"><span>Size / Built</span><strong>1,313 sf; 1986</strong></div>
+            </div>
+            <p><strong>Source facts:</strong> Lot 0.14 ac; active; MLS 1928906; investor special; cash or conventional only; as-is; transferable foundation warranty; photos from previous listing not current; price reduced from $160k to $150k; taxes snippet $3,528.</p>
+            <p class="mini-title">Underwriting</p>
+            <p>Post-repair rental assumption $1,650/mo gives rough DSCR 1.16 before repair/capex. The brief says that is not meaningful until repair budget is known.</p>
+            <p class="mini-title">Diligence</p>
+            <div class="badge-row">
+              <span class="risk warn">Contractor bid</span>
+              <span class="risk warn">Foundation docs</span>
+              <span class="risk warn">Repair budget</span>
+              <span class="risk warn">Solar status</span>
+            </div>
+            <p class="source-line">Sources in brief: GoTime Realty, REMAX, property record snippet.</p>
+          </div>
+        </article>
+
+        <article class="deal-card">
+          <div class="deal-card-header">
+            <div>
+              <h3>30520 Bulverde Hills</h3>
+              <div class="address">Bulverde, TX 78163</div>
+              <div class="badge-row">
+                <span class="status maybe">Conditional only</span>
+                <span class="risk structure">Dual-residence optionality</span>
+                <span class="risk bad">Weak DSCR</span>
+              </div>
+            </div>
+            <div class="score-chip conditional"><strong>Conditional</strong>framework fit</div>
+          </div>
+          <div class="deal-body">
+            <div class="fact-grid">
+              <div class="fact"><span>Price</span><strong>$499,999</strong></div>
+              <div class="fact"><span>Beds / Baths</span><strong>3; 3 full + 2 half in one source</strong></div>
+              <div class="fact"><span>Size / Lot</span><strong>2,520 vs 3,394 sf conflict; 0.92 ac</strong></div>
+            </div>
+            <p><strong>Source facts:</strong> Dual-residence estate / multi-generational retreat; botanical landscape; $10k concession.</p>
+            <p class="mini-title">Underwriting</p>
+            <p>Assumed $3,800/mo combined LTR/MTR; rough DSCR 0.63 and negative cash flow. STR $45k/$60k/$75k gross does not cleanly support debt.</p>
+            <p class="mini-title">Diligence</p>
+            <div class="badge-row">
+              <span class="risk warn">Legal second-unit income</span>
+              <span class="risk warn">HOA/deed restrictions</span>
+              <span class="risk warn">Price/terms improvement</span>
+              <span class="risk warn">Sqft conflict</span>
+            </div>
+            <p class="source-line">Sources in brief: Connect Realty, REMAX, Key &amp; Key snippets.</p>
+          </div>
+        </article>
+
+        <article class="deal-card">
+          <div class="deal-card-header">
+            <div>
+              <h3>7318 Raintree Frst</h3>
+              <div class="address">San Antonio, TX 78233</div>
+              <div class="badge-row">
+                <span class="status pass">Maybe lower price; otherwise pass</span>
+                <span class="risk warn">Rent proof needed</span>
+                <span class="risk bad">Rough DSCR 0.92</span>
+              </div>
+            </div>
+            <div class="score-chip weak"><strong>Weak</strong>framework fit</div>
+          </div>
+          <div class="deal-body">
+            <div class="fact-grid">
+              <div class="fact"><span>Price</span><strong>$275,000</strong></div>
+              <div class="fact"><span>Beds / Baths</span><strong>4 / 2.5</strong></div>
+              <div class="fact"><span>Size / Built</span><strong>3,132 sf; 1999</strong></div>
+            </div>
+            <p><strong>Source facts:</strong> Raintree; near Fort Sam Houston and Randolph AFB; 2-car garage; covered patio.</p>
+            <p class="mini-title">Underwriting</p>
+            <p>Assumed $2,600/mo rent; rough DSCR 0.92; cash flow about -$1.3k/yr.</p>
+            <p class="mini-title">Diligence</p>
+            <div class="badge-row">
+              <span class="risk warn">Lower price needed</span>
+              <span class="risk warn">Stronger rent proof needed</span>
+            </div>
+            <p class="source-line">Sources in brief: REMAX, Compass, SATXProperty snippets.</p>
+          </div>
+        </article>
+
+        <article class="deal-card">
+          <div class="deal-card-header">
+            <div>
+              <h3>105 Clear Water</h3>
+              <div class="address">Boerne, TX 78006</div>
+              <div class="badge-row">
+                <span class="status pass">No-go as investment</span>
+                <span class="risk bad">Rough DSCR 0.41</span>
+                <span class="risk warn">HOA / STR friction</span>
+              </div>
+            </div>
+            <div class="score-chip weak"><strong>Weak</strong>framework fit</div>
+          </div>
+          <div class="deal-body">
+            <div class="fact-grid">
+              <div class="fact"><span>Price</span><strong>$585,000</strong></div>
+              <div class="fact"><span>Beds / Baths</span><strong>4 / 2.5</strong></div>
+              <div class="fact"><span>Size / Built</span><strong>3,994 sf; 2006</strong></div>
+            </div>
+            <p><strong>Source facts:</strong> Lot 0.282 ac; pool/hot tub/outdoor BBQ; Herff Ranch/Trails at Herff Ranch; HOA about $300 semiannual; taxes snippet $11,463.69.</p>
+            <p class="mini-title">Underwriting</p>
+            <p>Assumed $3,600/mo LTR at 75% LTV and 7.5%; rough DSCR 0.41 and negative cash flow about -$21.9k/yr.</p>
+            <p class="mini-title">Recommendation</p>
+            <p>Brief recommendation is no-go as investment; owner-occupant only.</p>
+            <p class="source-line">Sources in brief: REMAX and KW New Braunfels snippets.</p>
+          </div>
+        </article>
+
+        <article class="deal-card">
+          <div class="deal-card-header">
+            <div>
+              <h3>14210 Santa Anna Way</h3>
+              <div class="address">San Antonio, TX 78253</div>
+              <div class="badge-row">
+                <span class="status pass">Pass unless VA assumption works</span>
+                <span class="risk bad">Rough DSCR 0.43</span>
+                <span class="risk warn">Assumable debt question</span>
+              </div>
+            </div>
+            <div class="score-chip weak"><strong>Weak</strong>framework fit</div>
+          </div>
+          <div class="deal-body">
+            <div class="fact-grid">
+              <div class="fact"><span>Price</span><strong>$569,000-$574,900</strong></div>
+              <div class="fact"><span>Beds / Baths</span><strong>5 / 3.5</strong></div>
+              <div class="fact"><span>Size / Built</span><strong>3,543 sf; 2018</strong></div>
+            </div>
+            <p><strong>Source facts:</strong> Lot about 0.188 ac; Stevens Ranch; backs greenbelt; 3-car garage; commute to Lackland AFB; seller closing-cost contribution; possible assumable VA rate 2.75%.</p>
+            <p class="mini-title">Underwriting</p>
+            <p>Assumed $3,600/mo rent; normal 75% LTV at 7.5% gives rough DSCR 0.43 and cash flow about -$20k/yr.</p>
+            <p class="mini-title">Diligence</p>
+            <div class="badge-row">
+              <span class="risk warn">VA assumption real?</span>
+              <span class="risk warn">Usable for buyer profile?</span>
+              <span class="risk bad">High basis</span>
+            </div>
+            <p class="source-line">Sources in brief: KW New Braunfels, MJM SA Properties, Impact Realty snippets.</p>
+          </div>
+        </article>
+
+        <article class="deal-card">
+          <div class="deal-card-header">
+            <div>
+              <h3>5013 Zenner-Ahrens Rd</h3>
+              <div class="address">Kerrville/Fredericksburg-edge, TX</div>
+              <div class="badge-row">
+                <span class="status pass">Pass for now</span>
+                <span class="risk warn">Geography conflict</span>
+                <span class="risk warn">STR proof needed</span>
+              </div>
+            </div>
+            <div class="score-chip weak"><strong>Weak</strong>framework fit</div>
+          </div>
+          <div class="deal-body">
+            <div class="fact-grid">
+              <div class="fact"><span>Price</span><strong>$565,000</strong></div>
+              <div class="fact"><span>Beds / Baths</span><strong>3 / 3</strong></div>
+              <div class="fact"><span>Size / Lot</span><strong>2,407 sf; approx. 2.37 ac</strong></div>
+            </div>
+            <p><strong>Source facts:</strong> Fenced/gated acres off N Harper Rd; scenic Hill Country views; vaulted ceilings; stone fireplace; primary fireplace; covered deck. Source says Kerrville 78028 even though user context may have said Fredericksburg edge.</p>
+            <p class="mini-title">Underwriting</p>
+            <p>STR $45k/$65k/$85k gross still weak at normal debt; needs $95k+ proof or better basis. Summary output says STR $85k gross still likely rough DSCR 0.80 at $565k.</p>
+            <p class="mini-title">Diligence</p>
+            <div class="badge-row">
+              <span class="risk warn">County/permit clarity</span>
+              <span class="risk warn">STR legality</span>
+              <span class="risk warn">Revenue comps</span>
+              <span class="risk warn">Distance/jurisdiction</span>
+            </div>
+            <p class="source-line">Sources in brief: REMAX plus land snippets; source conflict on geography.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="scenarios" aria-labelledby="scenarios-title">
+      <div class="section-head">
+        <div>
+          <h2 id="scenarios-title">Scenario Outputs</h2>
+          <p class="section-note">These are not final CAD underwriting numbers. They are the brief’s rough directional outputs.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Property</th>
+              <th>Price / Basis</th>
+              <th>Rent or Gross Assumption</th>
+              <th>Rough DSCR</th>
+              <th>Label</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>7018 Silver Cyn duplex</td><td>$240k</td><td>$2,600/mo rent</td><td>1.14</td><td><span class="risk good">Best clean rental</span></td></tr>
+            <tr><td>6927 Oldham</td><td>$150k</td><td>$1,600/mo rent</td><td>1.11</td><td><span class="risk good">Cheap basis</span></td></tr>
+            <tr><td>6250 Candleview</td><td>$150k</td><td>$1,650/mo post-repair rent</td><td>1.16 before repair budget</td><td><span class="risk warn">Condition risk</span></td></tr>
+            <tr><td>7318 Raintree</td><td>$275k</td><td>$2,600/mo rent</td><td>0.92</td><td><span class="risk warn">Needs rent proof</span></td></tr>
+            <tr><td>2150 W Summit</td><td>$380k</td><td>$3,600/mo combined rent</td><td>0.93</td><td><span class="risk warn">Needs $4k+ or better terms</span></td></tr>
+            <tr><td>14210 Santa Anna</td><td>$569k</td><td>$3,600/mo rent</td><td>0.43</td><td><span class="risk bad">Weak normal debt</span></td></tr>
+            <tr><td>30520 Bulverde Hills</td><td>$500k</td><td>$3,800/mo combined LTR/MTR</td><td>0.63</td><td><span class="risk bad">Weak normal debt</span></td></tr>
+            <tr><td>105 Clear Water</td><td>$585k</td><td>$3,600/mo rent</td><td>0.41</td><td><span class="risk bad">Owner-occupant only</span></td></tr>
+            <tr><td>730 Gallagher</td><td>$475k case</td><td>$95k STR high case; $75k mid case</td><td>1.26 high; 0.87 mid</td><td><span class="risk warn">STR proof required</span></td></tr>
+            <tr><td>5013 Zenner-Ahrens</td><td>$565k</td><td>$85k STR gross</td><td>Likely 0.80</td><td><span class="risk bad">Pass without stronger proof</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="assumptions-title">
+      <div class="two-col">
+        <div class="callout">
+          <h3 id="assumptions-title">Underwriting Assumptions</h3>
+          <ul class="plain-list">
+            <li>75% LTV, 7.5%, 30-year amortization.</li>
+            <li>Taxes, insurance, and repairs are placeholders, not final CAD underwriting.</li>
+            <li>LTR/MTR rent assumptions are directional and need local rent validation.</li>
+            <li>STR scenarios assume roughly 42% operating burden plus fixed carry.</li>
+          </ul>
+        </div>
+        <div class="callout">
+          <h3>Visible Caveats</h3>
+          <ul class="plain-list">
+            <li>Zillow was blocked, so the brief relies on public MLS mirrors and snippets.</li>
+            <li>Price, bathroom, square-footage, and geography conflicts are left visible where the brief identifies them.</li>
+            <li>The report does not resolve legal rentability, HOA/deed restrictions, STR rules, solar liens, or systems condition.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="diligence" aria-labelledby="diligence-title">
+      <div class="section-head">
+        <div>
+          <h2 id="diligence-title">Lauren/Warren Discussion Questions</h2>
+          <p class="section-note">These are the diligence questions from the brief, kept in decision order.</p>
+        </div>
+      </div>
+      <div class="panel panel-pad">
+        <ol class="numbered">
+          <li>Do we want clean cash-flow rentals, or asymmetric land/STR plays?</li>
+          <li>Are we willing to take foundation risk? If not, eliminate Candleview.</li>
+          <li>Are we willing to underwrite STR only after HOA/deed restrictions are verified? If yes, Gallagher is worth a deeper dive.</li>
+          <li>Is VA assumption usable on Santa Anna? If no, eliminate.</li>
+          <li>Are the two-home/dual-residence claims on Summit/Bulverde legally rentable? If no, eliminate.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="pdf" aria-labelledby="pdf-title">
+      <div class="section-head">
+        <div>
+          <h2 id="pdf-title">Print-Ready PDF Plan</h2>
+          <p class="section-note">The HTML includes print styles and a print button. No extra data transformation is required.</p>
+        </div>
+      </div>
+      <div class="panel panel-pad">
+        <ol class="numbered">
+          <li>Open <strong>index.html</strong> or <strong>report.html</strong> in a browser.</li>
+          <li>Use the <strong>Print / Save PDF</strong> button or the browser print dialog.</li>
+          <li>Select Letter paper, portrait orientation, background graphics enabled, and save as PDF.</li>
+          <li>Review the PDF for page breaks around deal cards before sharing.</li>
+        </ol>
+      </div>
+    </section>
+
+    <p class="footer-note">Prepared from <strong>research_brief.md</strong>. Final recommendation from the brief: request details on 7018 Silver Cyn, inspect 6927 Oldham if still active, and deep-dive 730 Gallagher only if STR/deed restrictions are clean. Everything else waits unless price/terms change or Lauren wants one for lifestyle reasons rather than pure investment logic.</p>
+  </main>
+</body>
+</html>
